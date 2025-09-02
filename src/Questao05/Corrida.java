@@ -1,0 +1,36 @@
+import java.util.Date;
+
+public class Corrida {
+    private long id;
+    private String enderecoPartida;
+    private String enderecoDestino;
+    private Passageiro passageiro;
+
+    public Corrida() {
+        this.id = System.currentTimeMillis();
+    }
+
+    public Corrida(String enderecoPartida, String enderecoDestino, Passageiro passageiro) {
+        this();
+        this.enderecoPartida = enderecoPartida;
+        this.enderecoDestino = enderecoDestino;
+        this.passageiro = passageiro;
+    }
+
+    public long getId() { return id; }
+    public void setId(long id) { this.id = id; }
+    public String getEnderecoPartida() { return enderecoPartida; }
+    public void setEnderecoPartida(String enderecoPartida) { this.enderecoPartida = enderecoPartida; }
+    public String getEnderecoDestino() { return enderecoDestino; }
+    public void setEnderecoDestino(String enderecoDestino) { this.enderecoDestino = enderecoDestino; }
+    public Passageiro getPassageiro() { return passageiro; }
+    public void setPassageiro(Passageiro passageiro) { this.passageiro = passageiro; }
+
+
+    @Override
+    public String toString() {
+        String primeiroNome = this.passageiro.getNome().split(" ")[0];
+        String genero = (this.passageiro.getSexo() == Sexo.FEMININO) ? "la" : "lo";
+        return primeiroNome + " pede para pegá-" + genero + " em " + this.enderecoPartida;
+    }
+}
